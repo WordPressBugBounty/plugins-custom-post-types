@@ -7,7 +7,9 @@ Author: TotalPress.org
 Author URI: https://totalpress.org/?utm_source=wp-dashboard&utm_medium=installed-plugin&utm_campaign=custom-post-types
 Text Domain: custom-post-types
 Domain Path: /languages/
-Version: 5.0.7
+Version: 5.1.0
+Requires at least: 6.0
+Requires PHP: 7.4
 */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,20 +18,19 @@ if ( ! defined( 'CPT_PLUGIN_FILE' ) ) {
 	define( 'CPT_PLUGIN_FILE', __FILE__ );
 }
 
-require_once dirname( CPT_PLUGIN_FILE ) . '/includes/abstracts/class-cpt-component.php';
-require_once dirname( CPT_PLUGIN_FILE ) . '/includes/class-cpt-core.php';
+require_once dirname( CPT_PLUGIN_FILE ) . '/src/autoload.php';
 
 require_once dirname( CPT_PLUGIN_FILE ) . '/includes/functions.php';
 
 try {
 	cpt_core();
 } catch ( \Exception | \Throwable $e ) {
-	$feedback      = array(
+	$cpt_feedback      = array(
 		'message' => $e->getMessage(),
 		'trace'   => $e->getTrace(),
 	);
-	$feedback_json = wp_json_encode( $feedback, JSON_UNESCAPED_SLASHES );
-	$feedback_json = str_replace( ABSPATH, '*/', $feedback_json );
-	cpt_ui()->send_feedback( $feedback_json );
+	$cpt_feedback_json = wp_json_encode( $cpt_feedback, JSON_UNESCAPED_SLASHES );
+	$cpt_feedback_json = str_replace( ABSPATH, '*/', $cpt_feedback_json );
+	cpt_ui()->send_feedback( $cpt_feedback_json );
 	throw $e;
 }

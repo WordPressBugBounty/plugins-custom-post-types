@@ -13,20 +13,13 @@ $default_args = array(
 	'query_var'           => false,
 	'rewrite'             => false,
 	'exclude_from_search' => true,
-	'capabilities'        => array(
-		'edit_post'          => 'update_core',
-		'read_post'          => 'update_core',
-		'delete_post'        => 'update_core',
-		'edit_posts'         => 'update_core',
-		'edit_others_posts'  => 'update_core',
-		'delete_posts'       => 'update_core',
-		'publish_posts'      => 'update_core',
-		'read_private_posts' => 'update_core',
-	),
+	'capability_type'     => 'post',
+	'map_meta_cap'        => true,
+	'capabilities'        => cpt_utils()->get_admin_only_post_capabilities( \TotalPress\CustomPostTypes\Utils::CAPABILITY ),
 	'has_archive'         => false,
 	'hierarchical'        => false,
 	'supports'            => array( '' ),
-	'menu_icon'           => 'data:image/svg+xml;base64,' . base64_encode( wp_remote_retrieve_body( wp_remote_get( CPT_URL . '/assets/dashboard-icon.svg' ) ) ),
+	'menu_icon'           => cpt_utils()->get_menu_icon(),
 	'can_export'          => false,
 );
 // Create/edit new post type
@@ -241,7 +234,7 @@ $args[] = array(
 				}
 				$output = array();
 				foreach ( $supports as $post_type ) {
-					$content_type = \CPT_Field_Groups::SUPPORT_TYPE_CPT;
+					$content_type = \TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_CPT;
 					$content      = $post_type;
 
 					if ( strpos( $post_type, '/' ) !== false ) {
@@ -250,7 +243,7 @@ $args[] = array(
 					}
 
 					switch ( $content_type ) {
-						case \CPT_Field_Groups::SUPPORT_TYPE_CPT:
+						case \TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_CPT:
 							if ( get_post_type_object( $content ) ) {
 								$output[] = sprintf(
 									'<a href="%s" title="%s">%s</a>',
@@ -260,7 +253,7 @@ $args[] = array(
 								);
 							}
 							break;
-						case \CPT_Field_Groups::SUPPORT_TYPE_TAX:
+						case \TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_TAX:
 							if ( get_taxonomy( $content ) ) {
 								$output[] = sprintf(
 									'<a href="%s" title="%s">%s</a>',
@@ -270,51 +263,51 @@ $args[] = array(
 								);
 							}
 							break;
-						case \CPT_Field_Groups::SUPPORT_TYPE_EXTRA:
+						case \TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA:
 							switch ( $content ) {
-								case \CPT_Field_Groups::SUPPORT_TYPE_EXTRA_USERS:
+								case \TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA_USERS:
 									$output[] = sprintf(
 										'<a href="%s" title="%s">%s</a>',
 										admin_url( 'users.php' ),
 										__( 'View', 'custom-post-types' ),
-										__( 'Users' )
+										__( 'Users', 'default' )
 									);
 									break;
-								case \CPT_Field_Groups::SUPPORT_TYPE_EXTRA_MEDIA:
+								case \TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA_MEDIA:
 									$output[] = sprintf(
 										'<a href="%s" title="%s">%s</a>',
 										admin_url( 'upload.php' ),
 										__( 'View', 'custom-post-types' ),
-										__( 'Media' )
+										__( 'Media', 'default' )
 									);
 									break;
-								case \CPT_Field_Groups::SUPPORT_TYPE_EXTRA_COMMENTS:
+								case \TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA_COMMENTS:
 									$output[] = sprintf(
 										'<a href="%s" title="%s">%s</a>',
 										admin_url( 'edit-comments.php' ),
 										__( 'View', 'custom-post-types' ),
-										__( 'Comments' )
+										__( 'Comments', 'default' )
 									);
 									break;
-								case \CPT_Field_Groups::SUPPORT_TYPE_EXTRA_MENU:
+								case \TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA_MENU:
 									$output[] = sprintf(
 										'<a href="%s" title="%s">%s</a>',
 										admin_url( 'nav-menus.php' ),
 										__( 'View', 'custom-post-types' ),
-										__( 'Menu items' )
+										__( 'Menu items', 'default' )
 									);
 									break;
 							}
 							break;
-						case \CPT_Field_Groups::SUPPORT_TYPE_OPTIONS:
+						case \TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_OPTIONS:
 							if ( isset( cpt_utils()->get_settings_pages_options()[ $content ] ) ) {
-								$page_url  = ! empty( $this->get_settings_pages_options()[ $content ]['url'] ) ? admin_url( $this->get_settings_pages_options()[ $content ]['url'] ) : menu_page_url( $content, false );
+								$page_url  = ! empty( cpt_utils()->get_settings_pages_options()[ $content ]['url'] ) ? admin_url( cpt_utils()->get_settings_pages_options()[ $content ]['url'] ) : menu_page_url( $content, false );
 								if ( $page_url ) {
 									$output[] = sprintf(
 										'<a href="%s" title="%s">%s</a>',
 										$page_url,
 										__( 'View', 'custom-post-types' ),
-										$this->get_settings_pages_options()[ $content ]['title']
+										cpt_utils()->get_settings_pages_options()[ $content ]['title']
 									);
 								}
 							}

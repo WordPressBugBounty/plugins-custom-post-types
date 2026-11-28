@@ -11,6 +11,7 @@ $args[] = array(
 	'title'      => __( 'Templates', 'custom-post-types' ),
 	'content'    => cpt_utils()->get_pro_banner(),
 	'admin_only' => true,
+	'capability' => \TotalPress\CustomPostTypes\Utils::CAPABILITY,
 );
 $args[] = array(
 	'id'         => CPT_UI_PREFIX . '_admin_pages',
@@ -20,6 +21,7 @@ $args[] = array(
 	'title'      => __( 'Admin pages', 'custom-post-types' ),
 	'content'    => cpt_utils()->get_pro_banner(),
 	'admin_only' => true,
+	'capability' => \TotalPress\CustomPostTypes\Utils::CAPABILITY,
 );
 $args[] = array(
 	'id'         => CPT_UI_PREFIX . '_admin_notices',
@@ -29,5 +31,6 @@ $args[] = array(
 	'title'      => __( 'Admin notices', 'custom-post-types' ),
 	'content'    => cpt_utils()->get_pro_banner(),
 	'admin_only' => true,
+	'capability' => \TotalPress\CustomPostTypes\Utils::CAPABILITY,
 );
 return $args;

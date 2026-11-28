@@ -16,6 +16,7 @@ $args[] = array(
 	'title'      => __( 'Tools & Infos', 'custom-post-types' ),
 	'content'    => $template,
 	'admin_only' => true,
+	'capability' => \TotalPress\CustomPostTypes\Utils::CAPABILITY,
 );
 
 return $args;

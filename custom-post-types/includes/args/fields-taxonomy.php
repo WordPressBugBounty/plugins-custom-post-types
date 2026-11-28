@@ -7,7 +7,7 @@ return array(
 	'label'      => __( 'Taxonomy settings', 'custom-post-types' ),
 	'supports'   => array(
 		array(
-			'type' => \CPT_Field_Groups::SUPPORT_TYPE_CPT,
+			'type' => \TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_CPT,
 			'id'   => CPT_UI_PREFIX . '_tax',
 		),
 	),

@@ -1,166 +1,149 @@
 <?php
+/**
+ * Public API: components and helper functions.
+ */
+
+defined( 'ABSPATH' ) || exit;
 
 /**
- * @return CPT_Admin_Notices
+ * @return \TotalPress\CustomPostTypes\AdminNotices
  */
 function cpt_admin_notices() {
 	global $cpt_admin_notices;
-	if ( ! class_exists( 'CPT_Admin_Notices' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_admin_notices instanceof CPT_Admin_Notices ) ) {
-		$cpt_admin_notices = new CPT_Admin_Notices();
+	if ( ! ( $cpt_admin_notices instanceof \TotalPress\CustomPostTypes\AdminNotices ) ) {
+		$cpt_admin_notices = new \TotalPress\CustomPostTypes\AdminNotices();
 	}
 	return $cpt_admin_notices;
 }
 
 /**
- * @return CPT_Admin_Pages
+ * @return \TotalPress\CustomPostTypes\AdminPages
  */
 function cpt_admin_pages() {
 	global $cpt_admin_pages;
-	if ( ! class_exists( 'CPT_Admin_Pages' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_admin_pages instanceof CPT_Admin_Pages ) ) {
-		$cpt_admin_pages = new CPT_Admin_Pages();
+	if ( ! ( $cpt_admin_pages instanceof \TotalPress\CustomPostTypes\AdminPages ) ) {
+		$cpt_admin_pages = new \TotalPress\CustomPostTypes\AdminPages();
 	}
 	return $cpt_admin_pages;
 }
 
 /**
- * @return CPT_Ajax
+ * @return \TotalPress\CustomPostTypes\Ajax
  */
 function cpt_ajax() {
 	global $cpt_ajax;
-	if ( ! class_exists( 'CPT_Ajax' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_ajax instanceof CPT_Ajax ) ) {
-		$cpt_ajax = new CPT_Ajax();
+	if ( ! ( $cpt_ajax instanceof \TotalPress\CustomPostTypes\Ajax ) ) {
+		$cpt_ajax = new \TotalPress\CustomPostTypes\Ajax();
 	}
 	return $cpt_ajax;
 }
 
 /**
- * @return CPT_Core
+ * @return \TotalPress\CustomPostTypes\Config
+ */
+function cpt_config() {
+	global $cpt_config;
+	if ( ! ( $cpt_config instanceof \TotalPress\CustomPostTypes\Config ) ) {
+		$cpt_config = new \TotalPress\CustomPostTypes\Config();
+	}
+	return $cpt_config;
+}
+
+/**
+ * @return \TotalPress\CustomPostTypes\Core
  */
 function cpt_core() {
 	global $cpt_core;
-	if ( ! ( $cpt_core instanceof CPT_Core ) ) {
-		$cpt_core = new CPT_Core();
+	if ( ! ( $cpt_core instanceof \TotalPress\CustomPostTypes\Core ) ) {
+		$cpt_core = new \TotalPress\CustomPostTypes\Core();
 	}
 	return $cpt_core;
 }
 
 /**
- * @return CPT_Field_Groups
+ * @return \TotalPress\CustomPostTypes\FieldGroups
  */
 function cpt_field_groups() {
 	global $cpt_field_groups;
-	if ( ! class_exists( 'CPT_Field_Groups' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_field_groups instanceof CPT_Field_Groups ) ) {
-		$cpt_field_groups = new CPT_Field_Groups();
+	if ( ! ( $cpt_field_groups instanceof \TotalPress\CustomPostTypes\FieldGroups ) ) {
+		$cpt_field_groups = new \TotalPress\CustomPostTypes\FieldGroups();
 	}
 	return $cpt_field_groups;
 }
 
 /**
- * @return CPT_Fields
+ * @return \TotalPress\CustomPostTypes\Fields
  */
 function cpt_fields() {
 	global $cpt_fields;
-	if ( ! class_exists( 'CPT_Fields' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_fields instanceof CPT_Fields ) ) {
-		$cpt_fields = new CPT_Fields();
+	if ( ! ( $cpt_fields instanceof \TotalPress\CustomPostTypes\Fields ) ) {
+		$cpt_fields = new \TotalPress\CustomPostTypes\Fields();
 	}
 	return $cpt_fields;
 }
 
 /**
- * @return CPT_Plugin
+ * @return \TotalPress\CustomPostTypes\Plugin
  */
 function cpt_plugin() {
 	global $cpt_plugin;
-	if ( ! class_exists( 'CPT_Plugin' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_plugin instanceof CPT_Plugin ) ) {
-		$cpt_plugin = new CPT_Plugin();
+	if ( ! ( $cpt_plugin instanceof \TotalPress\CustomPostTypes\Plugin ) ) {
+		$cpt_plugin = new \TotalPress\CustomPostTypes\Plugin();
 	}
 	return $cpt_plugin;
 }
 
 /**
- * @return CPT_Post_Types
+ * @return \TotalPress\CustomPostTypes\PostTypes
  */
 function cpt_post_types() {
 	global $cpt_post_types;
-	if ( ! class_exists( 'CPT_Post_Types' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_post_types instanceof CPT_Post_Types ) ) {
-		$cpt_post_types = new CPT_Post_Types();
+	if ( ! ( $cpt_post_types instanceof \TotalPress\CustomPostTypes\PostTypes ) ) {
+		$cpt_post_types = new \TotalPress\CustomPostTypes\PostTypes();
 	}
 	return $cpt_post_types;
 }
 
 /**
- * @return CPT_Shortcodes
+ * @return \TotalPress\CustomPostTypes\Shortcodes
  */
 function cpt_shortcodes() {
 	global $cpt_shortcodes;
-	if ( ! class_exists( 'CPT_Shortcodes' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_shortcodes instanceof CPT_Shortcodes ) ) {
-		$cpt_shortcodes = new CPT_Shortcodes();
+	if ( ! ( $cpt_shortcodes instanceof \TotalPress\CustomPostTypes\Shortcodes ) ) {
+		$cpt_shortcodes = new \TotalPress\CustomPostTypes\Shortcodes();
 	}
 	return $cpt_shortcodes;
 }
 
 /**
- * @return CPT_Taxonomies
+ * @return \TotalPress\CustomPostTypes\Taxonomies
  */
 function cpt_taxonomies() {
 	global $cpt_taxonomies;
-	if ( ! class_exists( 'CPT_Taxonomies' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_taxonomies instanceof CPT_Taxonomies ) ) {
-		$cpt_taxonomies = new CPT_Taxonomies();
+	if ( ! ( $cpt_taxonomies instanceof \TotalPress\CustomPostTypes\Taxonomies ) ) {
+		$cpt_taxonomies = new \TotalPress\CustomPostTypes\Taxonomies();
 	}
 	return $cpt_taxonomies;
 }
 
 /**
- * @return CPT_Ui
+ * @return \TotalPress\CustomPostTypes\Ui
  */
 function cpt_ui() {
 	global $cpt_ui;
-	if ( ! class_exists( 'CPT_Ui' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_ui instanceof CPT_Ui ) ) {
-		$cpt_ui = new CPT_Ui();
+	if ( ! ( $cpt_ui instanceof \TotalPress\CustomPostTypes\Ui ) ) {
+		$cpt_ui = new \TotalPress\CustomPostTypes\Ui();
 	}
 	return $cpt_ui;
 }
 
 /**
- * @return CPT_Utils
+ * @return \TotalPress\CustomPostTypes\Utils
  */
 function cpt_utils() {
 	global $cpt_utils;
-	if ( ! class_exists( 'CPT_Utils' ) ) {
-		cpt_core()->includes();
-	}
-	if ( ! ( $cpt_utils instanceof CPT_Utils ) ) {
-		$cpt_utils = new CPT_Utils();
+	if ( ! ( $cpt_utils instanceof \TotalPress\CustomPostTypes\Utils ) ) {
+		$cpt_utils = new \TotalPress\CustomPostTypes\Utils();
 	}
 	return $cpt_utils;
 }
@@ -173,27 +156,38 @@ function cpt_utils() {
  * @return mixed|string|null
  */
 function cpt_get_post_meta( $meta_key, $post_id = null, $output_filter = true ) {
-	global $post;
-	$current_post = $post_id && get_post( $post_id ) ? get_post( $post_id ) : $post;
-	if ( ! $post ) {
+	$current_post = $post_id ? get_post( $post_id ) : get_post();
+	if ( ! $current_post ) {
 		return '';
 	}
 	return cpt_fields()->get_meta(
 		$meta_key,
-		\CPT_Field_Groups::SUPPORT_TYPE_CPT,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_CPT,
 		$current_post->post_type,
 		$current_post->ID,
 		function ( $post_id, $meta_key ) {
-			$core_fields = array(
-				'title'         => get_the_title( $post_id ),
-				'content'       => get_the_content( $post_id ),
-				'excerpt'       => get_the_excerpt( $post_id ),
-				'thumbnail'     => get_the_post_thumbnail( $post_id, 'full' ),
-				'author'        => sprintf( '<a href="%1$s" title="%2$s" aria-title="%2$s">%2$s</a>', get_author_posts_url( get_the_author_meta( 'ID' ) ), get_the_author() ),
-				'written_date'  => get_the_date( get_option( 'date_format', 'd/m/Y' ), $post_id ),
-				'modified_date' => get_the_modified_date( get_option( 'date_format', 'd/m/Y' ), $post_id ),
-			);
-			return isset( $core_fields[ $meta_key ] ) ? $core_fields[ $meta_key ] : get_post_meta( $post_id, $meta_key, true );
+			switch ( $meta_key ) {
+				case 'title':
+					return get_the_title( $post_id );
+				case 'content':
+					return get_the_content( null, false, $post_id );
+				case 'excerpt':
+					return get_the_excerpt( $post_id );
+				case 'thumbnail':
+					return get_the_post_thumbnail( $post_id, 'full' );
+				case 'author':
+					$author_id = get_post_field( 'post_author', $post_id );
+					return sprintf(
+						'<a href="%1$s" title="%2$s" aria-title="%2$s">%2$s</a>',
+						esc_url( get_author_posts_url( $author_id ) ),
+						esc_html( get_the_author_meta( 'display_name', $author_id ) )
+					);
+				case 'written_date':
+					return get_the_date( get_option( 'date_format', 'd/m/Y' ), $post_id );
+				case 'modified_date':
+					return get_the_modified_date( get_option( 'date_format', 'd/m/Y' ), $post_id );
+			}
+			return get_post_meta( $post_id, $meta_key, true );
 		},
 		$output_filter
 	);
@@ -213,7 +207,7 @@ function cpt_get_term_meta( $meta_key, $term_id, $output_filter = true ) {
 	}
 	return cpt_fields()->get_meta(
 		$meta_key,
-		\CPT_Field_Groups::SUPPORT_TYPE_TAX,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_TAX,
 		$term->taxonomy,
 		$term->term_id,
 		function ( $term_id, $meta_key ) {
@@ -237,7 +231,7 @@ function cpt_get_term_meta( $meta_key, $term_id, $output_filter = true ) {
 function cpt_get_option_meta( $meta_key, $option_id, $output_filter = true ) {
 	return cpt_fields()->get_meta(
 		$meta_key,
-		\CPT_Field_Groups::SUPPORT_TYPE_OPTIONS,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_OPTIONS,
 		$option_id,
 		$option_id,
 		function ( $option_id, $meta_key ) {
@@ -256,14 +250,19 @@ function cpt_get_option_meta( $meta_key, $option_id, $output_filter = true ) {
  * @return string
  */
 function cpt_get_post_terms( $taxonomy, $post_id = null, $output_type = 'links', $terms_sep = ', ' ) {
-	global $post;
-	$current_post = $post_id && get_post( $post_id ) ? get_post( $post_id ) : $post;
-	$post_terms   = get_the_terms( $current_post->ID, $taxonomy );
-	$terms        = array();
+	$current_post = $post_id ? get_post( $post_id ) : get_post();
+	if ( ! $current_post ) {
+		return '';
+	}
+	$post_terms = get_the_terms( $current_post->ID, $taxonomy );
+	if ( empty( $post_terms ) || is_wp_error( $post_terms ) ) {
+		return '';
+	}
+	$terms = array();
 	foreach ( $post_terms as $term ) {
 		switch ( $output_type ) {
 			case 'links':
-				$terms[] = sprintf( '<a href="%1$s" title="%2$s" aria-title="%2$s">%2$s</a>', get_term_link( $term->term_id ), $term->name );
+				$terms[] = sprintf( '<a href="%1$s" title="%2$s" aria-title="%2$s">%2$s</a>', esc_url( get_term_link( $term ) ), esc_html( $term->name ) );
 				break;
 			case 'names':
 				$terms[] = $term->name;
@@ -286,8 +285,8 @@ function cpt_get_post_terms( $taxonomy, $post_id = null, $output_type = 'links',
 function cpt_get_user_meta( $meta_key, $user_id, $output_filter = true ) {
 	return cpt_fields()->get_meta(
 		$meta_key,
-		\CPT_Field_Groups::SUPPORT_TYPE_EXTRA,
-		\CPT_Field_Groups::SUPPORT_TYPE_EXTRA_USERS,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA_USERS,
 		$user_id,
 		function ( $user_id, $meta_key ) {
 			return get_user_meta( $user_id, $meta_key, true );
@@ -306,8 +305,8 @@ function cpt_get_user_meta( $meta_key, $user_id, $output_filter = true ) {
 function cpt_get_media_meta( $meta_key, $media_id, $output_filter = true ) {
 	return cpt_fields()->get_meta(
 		$meta_key,
-		\CPT_Field_Groups::SUPPORT_TYPE_EXTRA,
-		\CPT_Field_Groups::SUPPORT_TYPE_EXTRA_MEDIA,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA_MEDIA,
 		$media_id,
 		function ( $media_id, $meta_key ) {
 			return get_post_meta( $media_id, $meta_key, true );
@@ -326,8 +325,8 @@ function cpt_get_media_meta( $meta_key, $media_id, $output_filter = true ) {
 function cpt_get_comment_meta( $meta_key, $comment_id, $output_filter = true ) {
 	return cpt_fields()->get_meta(
 		$meta_key,
-		\CPT_Field_Groups::SUPPORT_TYPE_EXTRA,
-		\CPT_Field_Groups::SUPPORT_TYPE_EXTRA_COMMENTS,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA_COMMENTS,
 		$comment_id,
 		function ( $comment_id, $meta_key ) {
 			return get_comment_meta( $comment_id, $meta_key, true );
@@ -346,8 +345,8 @@ function cpt_get_comment_meta( $meta_key, $comment_id, $output_filter = true ) {
 function cpt_get_menu_item_meta( $meta_key, $menu_item_id, $output_filter = true ) {
 	return cpt_fields()->get_meta(
 		$meta_key,
-		\CPT_Field_Groups::SUPPORT_TYPE_EXTRA,
-		\CPT_Field_Groups::SUPPORT_TYPE_EXTRA_MENU,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA,
+		\TotalPress\CustomPostTypes\FieldGroups::SUPPORT_TYPE_EXTRA_MENU,
 		$menu_item_id,
 		function ( $menu_item_id, $meta_key ) {
 			return get_post_meta( $menu_item_id, $meta_key, true );

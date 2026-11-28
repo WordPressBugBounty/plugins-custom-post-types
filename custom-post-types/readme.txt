@@ -2,10 +2,10 @@
 Contributors: totalpressorg, andreadegiovine
 Tags: cpt, custom post types, custom fields, custom templates, custom taxonomies
 Donate link: https://totalpress.org/donate?utm_source=wordpress_org&utm_medium=plugin_page&utm_campaign=custom_post_types
-Requires at least: 4.0
-Tested up to: 6.8
-Stable tag: 5.0.7
-Requires PHP: 5.6
+Requires at least: 6.0
+Tested up to: 7.1
+Stable tag: 5.1.0
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -185,7 +185,48 @@ To **manually install** the "Custom post types" plugin you can download the late
 
 Now on the "Plugins" section of your WordPress dashboard you can see the "Custom post types" plugin, click on "Activate".
 
+== Upgrade Notice ==
+
+= 5.1.0 =
+IMPORTANT: required by Custom post types PRO 4.1.0. Password fields are no longer shown in the edit screens and in the REST API. Contributors can no longer publish the custom post types contents.
+
 == Changelog ==
+
+= 5.1.0 - 2026-11-27 =
+* IMPORTANT: "Custom post types PRO" 4.1.0 requires this version, update this plugin first;
+* IMPORTANT: the plugin settings require the new "manage_cpt" capability, given automatically to the users with "manage_options" (administrators), it can be given also to other roles;
+* IMPORTANT: password fields are never printed in the edit screens and are not included in the REST API answers: leave the field empty to keep the saved password;
+* FIX: when the PRO license expires the values of the PRO fields are no longer removed by a save;
+* FIX: the PRO version is detected also when it is network active on multisite and not confused with other plugins;
+* NEW: the PRO version strings are translated with this plugin translations (translate.wordpress.org);
+* PERFORMANCE: post types, taxonomies, field groups, admin pages and notices are cached, no queries on normal requests;
+* NEW: fields are registered with register_meta(): values saved by code, REST or imports are sanitized;
+* NEW: REST endpoints for the plugin actions (custom-post-types/v1), used by the plugin scripts;
+* SECURITY: late escaping of all the fields output;
+* DEV: PSR-4 classes in the TotalPress\CustomPostTypes namespace (the CPT_* classes and cpt_*() functions keep working);
+* DEV: build with @wordpress/scripts, PHPStan, PHPCS and automated tests on GitHub Actions;
+
+= 5.0.8 - 2026-11-27 =
+* IMPORTANT: post types and taxonomies created with the plugin use the core roles capabilities: contributors can no longer publish or edit others content, only editors and administrators can manage terms;
+* IMPORTANT: the plugin UI requires the "manage_options" capability instead of "update_core" (it works with DISALLOW_FILE_MODS and on multisite);
+* IMPORTANT: shortcodes no longer show fields of private, draft or password protected posts to users who cannot read them, and never show password fields;
+* SECURITY: sanitize dropdown, checkbox and radio values and drop unknown repeater values;
+* SECURITY: escape array values printed by cpt_get_post_meta() and the options labels;
+* SECURITY: AJAX endpoints check the user capabilities;
+* FIX: no more HTTP request to the site itself on every page load;
+* FIX: options pages fields are saved on the first save, without added slashes, and by the users allowed to see the page;
+* FIX: custom admin pages registered after a page the user cannot access were skipped;
+* FIX: a taxonomy could override an existing taxonomy (ex: "category");
+* FIX: cpt_get_post_meta() with a post ID outside the loop, "author" and "content" of the requested post, cpt_get_post_terms() without terms;
+* FIX: shortcode output-filter="false";
+* FIX: field values with quotes and HTML attributes are saved unchanged;
+* FIX: repeater with an unknown field type, taxonomy relationship AJAX parameters;
+* FIX: time field with placeholder broke the fields scripts;
+* FIX: required fields lock saving in the block editor (WordPress 6.7+);
+* FIX: fields lookup matched partial assignments and was queried for every value;
+* FIX: rewrite rules refresh when a post type is added, changed or deleted;
+* FIX: dates and times use the site locale and timezone, file field accepts only attachments;
+* COMPATIBILITY: WordPress 7.1, PHP 8.3; requires WordPress 6.0 and PHP 7.4;
 
 = 5.0.7 - 2025-08-04 =
 * FIX: sanitize dropdown options on field groups;
