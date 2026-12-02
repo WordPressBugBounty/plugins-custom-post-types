@@ -4,7 +4,7 @@ Tags: cpt, custom post types, custom fields, custom templates, custom taxonomies
 Donate link: https://totalpress.org/donate?utm_source=wordpress_org&utm_medium=plugin_page&utm_campaign=custom_post_types
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 5.1.0
+Stable tag: 6.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -89,6 +89,26 @@ Add any type of **custom fields**:
 and many other coming.
 
 Custom fields will make your project powerful and professional!
+
+== Custom Post Types - Migrate from other plugins ==
+
+Do you already use another plugin to create post types and custom fields? Switch to "**Custom post types**" in a few clicks!
+From "**Tools & Infos > Migrate from**" you can **migrate post types, taxonomies and field groups** created with:
+
+* [Advanced Custom Fields (ACF)](https://wordpress.org/plugins/advanced-custom-fields/ "Plugin page");
+* [Custom Post Type UI](https://wordpress.org/plugins/custom-post-type-ui/ "Plugin page");
+* [Meta Box](https://wordpress.org/plugins/meta-box/ "Plugin page");
+* [Pods](https://wordpress.org/plugins/pods/ "Plugin page");
+* [WCK - Custom Fields and Custom Post Types Creator](https://wordpress.org/plugins/wck-custom-fields-and-custom-post-types-creator/ "Plugin page");
+
+✔ **the data is read from the database, also if the other plugin is not active;**
+✔ **the data of the other plugin is never changed or deleted;**
+✔ **the migrated fields use the same keys: the saved values stay where they are and, when the format is the same, they are read as they are;**
+✔ **the existing definitions are never overwritten;**
+✔ **for each plugin you can see what cannot be migrated, before starting;**
+
+Migrate, check and deactivate the old plugin: your content is ready!
+**Always make a backup of your database before a migration.**
 
 == Custom Post Types - PRO FEATURES ⚡ ==
 

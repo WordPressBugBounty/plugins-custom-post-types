@@ -83,6 +83,17 @@ function cpt_fields() {
 }
 
 /**
+ * @return \TotalPress\CustomPostTypes\Importer
+ */
+function cpt_importer() {
+	global $cpt_importer;
+	if ( ! ( $cpt_importer instanceof \TotalPress\CustomPostTypes\Importer ) ) {
+		$cpt_importer = new \TotalPress\CustomPostTypes\Importer();
+	}
+	return $cpt_importer;
+}
+
+/**
  * @return \TotalPress\CustomPostTypes\Plugin
  */
 function cpt_plugin() {

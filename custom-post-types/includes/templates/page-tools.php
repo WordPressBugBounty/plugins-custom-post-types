@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 $pages = array(
 	'export'  => __( 'Export', 'custom-post-types' ),
 	'import'  => __( 'Import', 'custom-post-types' ),
-//	'migrate' => __( 'Migrate', 'custom-post-types' ),
+	'migrate' => __( 'Migrate from', 'custom-post-types' ),
 );
 
 $requested_page = ! empty( $_GET['action'] ) && array_key_exists( $_GET['action'], $pages ) ? $_GET['action'] : 'main'; //phpcs:ignore WordPress.Security.NonceVerification
@@ -69,10 +69,9 @@ $is_current = function ( $current ) use ( $requested_page ) {
 				do_action( 'cpt_export_page' );
 			}
 			break;
-//		case 'migrate':
-//			echo '<p>' . __( 'This tool allows you to <u>migrate</u> from other plugins (post types, taxonomies, field groups and templates).', 'custom-post-types' ) . '</p>';
-//			require_once CPT_PATH . '/includes/templates/page-migrate.php';
-//			break;
+		case 'migrate':
+			require CPT_PATH . '/includes/templates/page-migrate.php';
+			break;
 		default:
 			?>
 			<p>

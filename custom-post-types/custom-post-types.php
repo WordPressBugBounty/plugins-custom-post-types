@@ -7,7 +7,7 @@ Author: TotalPress.org
 Author URI: https://totalpress.org/?utm_source=wp-dashboard&utm_medium=installed-plugin&utm_campaign=custom-post-types
 Text Domain: custom-post-types
 Domain Path: /languages/
-Version: 5.1.0
+Version: 6.0.1
 Requires at least: 6.0
 Requires PHP: 7.4
 */

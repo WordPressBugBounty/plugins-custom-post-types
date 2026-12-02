@@ -134,5 +134,6 @@ final class Core extends Component {
 		cpt_taxonomies()->init_hooks();
 		cpt_field_groups()->init_hooks();
 		cpt_shortcodes()->init_hooks();
+		cpt_importer()->init_hooks();
 	}
 }

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Custom post types plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Custom post types 5.1.0\n"
+"Project-Id-Version: Custom post types 6.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T20:28:37+00:00\n"
+"POT-Creation-Date: 2026-12-01T10:38:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: custom-post-types\n"
@@ -60,6 +60,7 @@ msgstr ""
 #: includes/args/core-post-types.php:32
 #: includes/args/core-post-types.php:34
 #: src/Fields/PostRel.php:39
+#: src/Importer.php:85
 #: src/Utils.php:159
 msgid "Post type"
 msgstr ""
@@ -137,6 +138,7 @@ msgstr ""
 #: includes/args/fields-field-group.php:20
 #: includes/args/fields-post-type.php:53
 #: includes/args/fields-taxonomy.php:53
+#: includes/templates/page-migrate.php:128
 msgid "ID"
 msgstr ""
 
@@ -163,6 +165,7 @@ msgstr ""
 #: includes/args/core-post-types.php:90
 #: includes/args/core-post-types.php:91
 #: src/Fields/TaxRel.php:39
+#: src/Importer.php:86
 msgid "Taxonomy"
 msgstr ""
 
@@ -229,6 +232,7 @@ msgstr ""
 #: includes/args/core-post-types.php:168
 #: includes/args/core-post-types.php:169
 #: includes/args/core-post-types.php:170
+#: src/Importer.php:87
 msgid "Field group"
 msgstr ""
 
@@ -284,6 +288,7 @@ msgid "Create and manage custom field groups."
 msgstr ""
 
 #: includes/args/core-post-types.php:192
+#: includes/templates/page-migrate.php:126
 msgid "Name"
 msgstr ""
 
@@ -693,6 +698,7 @@ msgid "Required"
 msgstr ""
 
 #: includes/args/fields-repeater.php:52
+#: includes/templates/page-migrate.php:127
 #: src/Fields/File.php:29
 msgid "Type"
 msgstr ""
@@ -1467,12 +1473,131 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
+#: includes/templates/page-migrate.php:35
+msgid "Active"
+msgstr ""
+
+#: includes/templates/page-migrate.php:35
+msgid "Not active"
+msgstr ""
+
+#: includes/templates/page-migrate.php:39
+msgid "What cannot be migrated (not available in this plugin)"
+msgstr ""
+
+#: includes/templates/page-migrate.php:48
+msgid "This tool migrates the post types, taxonomies and field groups created with other plugins. The data is read from the database, also if the plugin is not active, and it is never changed or deleted."
+msgstr ""
+
+#: includes/templates/page-migrate.php:49
+msgid "The values already saved in the contents are not moved: the migrated fields use the same keys, so the values are read as they are. The notes list the differences, including the fields whose values have a different format."
+msgstr ""
+
+#. translators: 1: number of imported definitions, 2: number of skipped definitions, 3: number of errors.
+#: includes/templates/page-migrate.php:60
+#, php-format
+msgid "Migration completed: %1$d migrated, %2$d skipped, %3$d errors."
+msgstr ""
+
+#: includes/templates/page-migrate.php:70
+msgid "Migrated"
+msgstr ""
+
+#: includes/templates/page-migrate.php:71
+msgid "Skipped"
+msgstr ""
+
+#: includes/templates/page-migrate.php:72
+msgid "Errors"
+msgstr ""
+
+#: includes/templates/page-migrate.php:87
+msgid "Draft"
+msgstr ""
+
+#: includes/templates/page-migrate.php:94
+msgid "Check the migrated definitions, then deactivate the source plugin (or disable the migrated definitions in its settings): if both plugins register the same post types and taxonomies, the second registration fails, and the same fields are shown twice."
+msgstr ""
+
+#: includes/templates/page-migrate.php:117
+msgid "The plugin is active: after the migration, deactivate it or disable the migrated definitions in its settings."
+msgstr ""
+
+#: includes/templates/page-migrate.php:123
+msgid "Select all"
+msgstr ""
+
+#: includes/templates/page-migrate.php:129
+msgid "Notes"
+msgstr ""
+
+#: includes/templates/page-migrate.php:138
+msgid "Cannot be migrated."
+msgstr ""
+
+#. translators: %s: link to the existing definition.
+#: includes/templates/page-migrate.php:141
+#, php-format
+msgid "Already migrated or created with the same ID: %s."
+msgstr ""
+
+#. translators: %s: link to the existing definition.
+#: includes/templates/page-migrate.php:141
+msgid "edit"
+msgstr ""
+
+#: includes/templates/page-migrate.php:143
+msgid "Disabled in the source plugin: migrated as a draft."
+msgstr ""
+
+#. translators: %s: list of plugins.
+#: includes/templates/page-migrate.php:189
+#, php-format
+msgid "No post types, taxonomies or field groups of the supported plugins were found (%s)."
+msgstr ""
+
+#: includes/templates/page-migrate.php:193
+msgid "Status of the migrated definitions"
+msgstr ""
+
+#: includes/templates/page-migrate.php:195
+msgid "Published (active)"
+msgstr ""
+
+#: includes/templates/page-migrate.php:196
+msgid "Draft (to be checked and published)"
+msgstr ""
+
+#: includes/templates/page-migrate.php:200
+msgid "A source plugin is active: migrate the definitions as drafts and publish them after deactivating it. While both plugins are active, the published field groups also check the values saved by the source plugin, and the values in a different format (for example the dates) are emptied."
+msgstr ""
+
+#: includes/templates/page-migrate.php:202
+msgid "The definitions with an ID already used by this plugin are never overwritten. Field groups without assignment are migrated as drafts."
+msgstr ""
+
+#: includes/templates/page-migrate.php:204
+msgid "Migrate selected"
+msgstr ""
+
+#: includes/templates/page-migrate.php:208
+msgid "Other supported plugins"
+msgstr ""
+
+#: includes/templates/page-migrate.php:209
+msgid "No definitions of these plugins were found in the database."
+msgstr ""
+
 #: includes/templates/page-tools.php:7
 msgid "Export"
 msgstr ""
 
 #: includes/templates/page-tools.php:8
 msgid "Import"
+msgstr ""
+
+#: includes/templates/page-tools.php:9
+msgid "Migrate from"
 msgstr ""
 
 #: includes/templates/page-tools.php:36
@@ -1491,51 +1616,51 @@ msgstr ""
 msgid "This tool allows you to <u>export</u> all plugin settings (post types, taxonomies, field groups and templates)."
 msgstr ""
 
-#: includes/templates/page-tools.php:79
+#: includes/templates/page-tools.php:78
 msgid "The purpose of the plugin is to <u>extend the features of the CMS</u> by adding custom content types without writing code or knowledge of development languages."
 msgstr ""
 
-#: includes/templates/page-tools.php:82
+#: includes/templates/page-tools.php:81
 msgid "This plugin is <strong>FREE</strong> and the developer guarantees frequent updates (for security and compatibility), if this plugin is useful <u>please support the development</u>."
 msgstr ""
 
-#: includes/templates/page-tools.php:88
+#: includes/templates/page-tools.php:87
 msgid "Support the project"
 msgstr ""
 
-#: includes/templates/page-tools.php:94
+#: includes/templates/page-tools.php:93
 #: src/Ui.php:304
 #: src/Utils.php:434
 msgid "Get PRO version"
 msgstr ""
 
-#: includes/templates/page-tools.php:100
+#: includes/templates/page-tools.php:99
 #: src/Ui.php:296
 msgid "Make a Donation"
 msgstr ""
 
-#: includes/templates/page-tools.php:105
+#: includes/templates/page-tools.php:104
 #: src/Ui.php:290
 msgid "Write a Review"
 msgstr ""
 
-#: includes/templates/page-tools.php:110
+#: includes/templates/page-tools.php:109
 msgid "Other infos"
 msgstr ""
 
-#: includes/templates/page-tools.php:115
+#: includes/templates/page-tools.php:114
 msgid "WordPress.org Plugin Page"
 msgstr ""
 
-#: includes/templates/page-tools.php:120
+#: includes/templates/page-tools.php:119
 msgid "Official Support Page"
 msgstr ""
 
-#: includes/templates/page-tools.php:125
+#: includes/templates/page-tools.php:124
 msgid "Plugin Documentation"
 msgstr ""
 
-#: includes/templates/page-tools.php:130
+#: includes/templates/page-tools.php:129
 msgid "Tools"
 msgstr ""
 
@@ -1780,6 +1905,382 @@ msgstr ""
 
 #: src/Fields/UserRel.php:19
 msgid "User relationship"
+msgstr ""
+
+#: src/Importer.php:89
+msgid "Content type"
+msgstr ""
+
+#: src/Importer.php:191
+msgid "Not supported."
+msgstr ""
+
+#: src/Importer.php:198
+msgid "A definition with the same ID already exists."
+msgstr ""
+
+#: src/Importers/Acf.php:45
+msgid "Field types: gallery, flexible content, clone, icon picker (date time picker migrated as text). The Google Map field (PRO) does not read the saved locations."
+msgstr ""
+
+#: src/Importers/Acf.php:46
+msgid "Repeater values: ACF saves every row in separate meta, this plugin saves the rows in one meta."
+msgstr ""
+
+#: src/Importers/Acf.php:47
+msgid "Conditional logic, default values, validation (min / max rows, character limits except for text), return formats and the \"group\" field (its sub fields are migrated as separate fields)."
+msgstr ""
+
+#: src/Importers/Acf.php:48
+msgid "Location rules other than post type, taxonomy, user, media, comment, menu item and page (post status, format, category, template, user role...)."
+msgstr ""
+
+#: src/Importers/Acf.php:49
+msgid "Field group settings: style, label and instruction placement, hide on screen."
+msgstr ""
+
+#: src/Importers/Acf.php:50
+msgid "Options pages and blocks (ACF PRO), field groups registered from PHP code or local JSON, bidirectional relationships."
+msgstr ""
+
+#: src/Importers/Acf.php:51
+msgid "Post types: menu position, \"show in menu\", capabilities, REST API base and namespace, query var and custom archive slug. Taxonomies: REST API visibility, default term, admin column and meta box settings."
+msgstr ""
+
+#: src/Importers/Acf.php:98
+#: src/Importers/CptUi.php:75
+#: src/Importers/CptUi.php:131
+#: src/Importers/Pods.php:142
+#: src/Importers/Pods.php:193
+#: src/Importers/Wck.php:98
+#: src/Importers/Wck.php:142
+msgid "Permalinks disabled in the source plugin: the definition uses the permalinks of this plugin."
+msgstr ""
+
+#. translators: %s: list of features.
+#: src/Importers/Acf.php:143
+#: src/Importers/CptUi.php:114
+#: src/Importers/MetaBox.php:163
+#: src/Importers/Pods.php:133
+#: src/Importers/Wck.php:133
+#, php-format
+msgid "Features not available in the settings of this plugin: %s."
+msgstr ""
+
+#. translators: %s: taxonomy key.
+#: src/Importers/Acf.php:150
+#: src/Importers/CptUi.php:123
+#: src/Importers/MetaBox.php:171
+#: src/Importers/Pods.php:138
+#: src/Importers/Wck.php:138
+#, php-format
+msgid "The taxonomy \"%s\" is not assigned: assign it from the taxonomy settings."
+msgstr ""
+
+#. translators: %s: archive slug.
+#: src/Importers/Acf.php:156
+#: src/Importers/CptUi.php:128
+#: src/Importers/MetaBox.php:176
+#: src/Importers/Pods.php:146
+#, php-format
+msgid "Custom archive slug \"%s\" not migrated: the archive uses the post type slug."
+msgstr ""
+
+#: src/Importers/Acf.php:159
+#: src/Importers/Acf.php:206
+#: src/Importers/CptUi.php:134
+#: src/Importers/MetaBox.php:179
+#: src/Importers/Wck.php:145
+msgid "Advanced settings (menu, capabilities, REST API base, query var...) are not migrated."
+msgstr ""
+
+#: src/Importers/Acf.php:203
+#: src/Importers/CptUi.php:72
+#: src/Importers/MetaBox.php:108
+#: src/Importers/Pods.php:190
+#: src/Importers/Wck.php:95
+msgid "The taxonomies of this plugin are always available in the REST API (block editor)."
+msgstr ""
+
+#: src/Importers/Acf.php:247
+#: src/Importers/MetaBox.php:253
+msgid "No location rule can be converted: the field group is migrated without assignment, as a draft."
+msgstr ""
+
+#. translators: %s: location rule.
+#: src/Importers/Acf.php:306
+#, php-format
+msgid "The rule \"%s\" is converted to an assignment to all the pages."
+msgstr ""
+
+#. translators: %s: list of location rules.
+#: src/Importers/Acf.php:318
+#: src/Importers/MetaBox.php:249
+#, php-format
+msgid "Location rules not migrated: %s."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/Acf.php:345
+#: src/Importers/MetaBox.php:540
+#, php-format
+msgid "\"%s\": conditional logic not migrated."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/Acf.php:350
+#, php-format
+msgid "\"%s\": the sub fields of the group are migrated as separate fields (same saved values)."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/Acf.php:386
+#: src/Importers/MetaBox.php:330
+#: src/Importers/Wck.php:288
+#, php-format
+msgid "\"%s\": the values saved by the source plugin have a different format and are not read."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/Acf.php:402
+#: src/Importers/Acf.php:526
+#: src/Importers/MetaBox.php:350
+#: src/Importers/MetaBox.php:356
+#: src/Importers/MetaBox.php:437
+#: src/Importers/Pods.php:321
+#, php-format
+msgid "\"%s\": migrated as a text field."
+msgstr ""
+
+#. translators: 1: field label, 2: post type.
+#: src/Importers/Acf.php:489
+#: src/Importers/MetaBox.php:481
+#, php-format
+msgid "\"%1$s\": only one post type can be selected, \"%2$s\" is used."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/Acf.php:493
+#, php-format
+msgid "\"%s\": migrated as a post relationship, links to archives are not read."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/Acf.php:504
+#: src/Importers/MetaBox.php:493
+#, php-format
+msgid "\"%s\": the terms are saved as field values, they are not assigned to the content."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/Acf.php:531
+#: src/Importers/Pods.php:373
+#, php-format
+msgid "\"%s\": the values saved with the seconds (H:i:s) are not valid for this plugin (H:i)."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/Acf.php:547
+#: src/Importers/MetaBox.php:514
+#: src/Importers/Pods.php:452
+#: src/Importers/Wck.php:367
+#, php-format
+msgid "\"%s\": layout field not migrated."
+msgstr ""
+
+#. translators: 1: field label, 2: field type.
+#: src/Importers/Acf.php:561
+#: src/Importers/MetaBox.php:527
+#: src/Importers/Pods.php:440
+#: src/Importers/Pods.php:460
+#: src/Importers/Wck.php:379
+#, php-format
+msgid "\"%1$s\": the \"%2$s\" field type is not available, the field is not migrated."
+msgstr ""
+
+#. translators: 1: field label, 2: file extension.
+#: src/Importers/Acf.php:594
+#, php-format
+msgid "\"%1$s\": the file type \"%2$s\" cannot be selected."
+msgstr ""
+
+#: src/Importers/CptUi.php:37
+msgid "Custom fields: Custom Post Type UI creates only post types and taxonomies."
+msgstr ""
+
+#: src/Importers/CptUi.php:38
+msgid "Post types: menu position, \"show in menu\", \"show UI\", capability type, custom supports, query var, REST API base / controller / namespace, custom archive slug, \"with front\", \"delete with user\", \"can export\" and the \"enter title here\" text."
+msgstr ""
+
+#: src/Importers/CptUi.php:39
+msgid "Built-in taxonomies (categories, tags) assigned from the post type settings."
+msgstr ""
+
+#: src/Importers/CptUi.php:40
+msgid "Taxonomies: REST API visibility, admin column, quick edit, sort, default term and meta box settings."
+msgstr ""
+
+#: src/Importers/CptUi.php:117
+#: src/Importers/MetaBox.php:166
+msgid "No editor features in the source plugin: the title is enabled."
+msgstr ""
+
+#: src/Importers/MetaBox.php:40
+msgid "Field types: key value, fieldset text, text list, autocomplete, background, sidebar, button, icon, block editor, video, OpenStreetMap, image select (migrated as radio), slider (migrated as number)."
+msgstr ""
+
+#: src/Importers/MetaBox.php:41
+msgid "Multiple files and images (image advanced, file advanced, image upload...): only one file per field. The \"taxonomy\" field assigns terms, migrated as a terms relationship saved in the field."
+msgstr ""
+
+#: src/Importers/MetaBox.php:42
+msgid "Cloneable fields (except cloneable groups, migrated as repeaters), non-cloneable groups (their sub fields are migrated as separate fields) and the values saved by Meta Box in separate rows (multiple selects, checkbox lists, multiple posts or users)."
+msgstr ""
+
+#: src/Importers/MetaBox.php:43
+msgid "Default values, validation rules, conditional logic (MB Conditional Logic), show / hide and include / exclude rules."
+msgstr ""
+
+#: src/Importers/MetaBox.php:44
+msgid "Field groups of settings pages (MB Settings Page), blocks (MB Blocks), custom tables (MB Custom Table), custom models and relationships (MB Relationships)."
+msgstr ""
+
+#: src/Importers/MetaBox.php:45
+msgid "Post types: menu position, \"show in menu\", capabilities, REST API base, query var and custom archive slug. Taxonomies: REST API visibility and admin column settings."
+msgstr ""
+
+#: src/Importers/MetaBox.php:46
+msgid "Field groups registered only from PHP code (rwmb_meta_boxes filter)."
+msgstr ""
+
+#. translators: %s: Meta Box object type.
+#: src/Importers/MetaBox.php:233
+#, php-format
+msgid "Field groups for \"%s\" are not available in this plugin."
+msgstr ""
+
+#. translators: %s: list of settings pages.
+#: src/Importers/MetaBox.php:240
+#, php-format
+msgid "Settings pages are not available in this plugin: %s."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/MetaBox.php:294
+#, php-format
+msgid "\"%s\": the sub fields of the group are migrated as separate fields, the values saved in the group are not read."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/MetaBox.php:332
+#, php-format
+msgid "\"%s\": Meta Box saves the multiple values in separate rows, they are not read by this plugin."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/MetaBox.php:394
+#, php-format
+msgid "\"%s\": Meta Box saves the passwords encrypted, the saved values are not readable."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/MetaBox.php:417
+#, php-format
+msgid "\"%s\": migrated as radio buttons, the images are not shown."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/MetaBox.php:533
+#, php-format
+msgid "\"%s\": cloneable field, only one value can be saved and the saved values are not read."
+msgstr ""
+
+#: src/Importers/Pods.php:37
+msgid "Advanced content types (\"pod\"), settings pages and Pods templates, pages and helpers."
+msgstr ""
+
+#: src/Importers/Pods.php:38
+msgid "Values saved in custom tables (table storage) and the multiple values of relationships, files and multi-select lists (saved by Pods in separate rows)."
+msgstr ""
+
+#: src/Importers/Pods.php:39
+msgid "Field types: avatar, slug, relationships to other pods, comments, menus, roles and other objects. Multiple files: only one file per field."
+msgstr ""
+
+#: src/Importers/Pods.php:40
+msgid "Conditional logic, default values, validation, display formats, bidirectional relationships and the roles / capabilities restrictions of the fields."
+msgstr ""
+
+#: src/Importers/Pods.php:41
+msgid "Post types: menu position and location, capabilities, REST API base, query var, custom archive slug. Taxonomies: REST API visibility."
+msgstr ""
+
+#. translators: %s: Pods content type.
+#: src/Importers/Pods.php:103
+#, php-format
+msgid "The \"%s\" content type is not available in this plugin."
+msgstr ""
+
+#: src/Importers/Pods.php:265
+msgid "The values are saved by Pods in its own database table: they are not read by this plugin."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Importers/Pods.php:325
+#, php-format
+msgid "\"%s\": Pods saves the multiple values in separate rows, they are not read by this plugin."
+msgstr ""
+
+#. translators: 1: field label, 2: field type.
+#: src/Importers/Source.php:338
+#, php-format
+msgid "\"%1$s\": the \"%2$s\" field type requires the PRO version (the saved values are kept)."
+msgstr ""
+
+#. translators: %s: field key.
+#: src/Importers/Source.php:342
+#, php-format
+msgid "The key \"%s\" contains uppercase letters or special characters: it is changed if the field group is saved from its settings, and the values saved with the original key are no longer read."
+msgstr ""
+
+#. translators: %s: field key.
+#: src/Importers/Source.php:346
+#, php-format
+msgid "The key \"%s\" is used by more than one field."
+msgstr ""
+
+#: src/Importers/Wck.php:42
+msgid "Field types: country select, currency select. The map field (PRO) does not read the saved pins."
+msgstr ""
+
+#: src/Importers/Wck.php:43
+msgid "Meta box restrictions to specific post IDs or page templates, seamless box style, sortable option and nested repeaters (WCK PRO)."
+msgstr ""
+
+#: src/Importers/Wck.php:44
+msgid "Default values, phone formats, number steps, readonly fields and the options of the upload field."
+msgstr ""
+
+#: src/Importers/Wck.php:45
+msgid "Values of checkboxes and multiple selects (saved by WCK as text separated by commas) and dates saved in a format other than yy-mm-dd."
+msgstr ""
+
+#: src/Importers/Wck.php:46
+msgid "Post types: menu name and position, \"show in menu\", \"show in nav menus\", capability type, \"with front\" and custom archive slug."
+msgstr ""
+
+#: src/Importers/Wck.php:47
+msgid "Taxonomies: REST API visibility, admin column, tag cloud and quick edit settings."
+msgstr ""
+
+#: src/Importers/Wck.php:48
+msgid "WCK PRO modules: option pages, front-end posting, Swift templates."
+msgstr ""
+
+#. translators: %s: post type.
+#: src/Importers/Wck.php:199
+#, php-format
+msgid "Restrictions to post IDs or page templates are not migrated: the fields are shown in all the contents of \"%s\"."
 msgstr ""
 
 #: src/Plugin.php:78
