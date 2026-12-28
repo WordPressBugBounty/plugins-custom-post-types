@@ -156,7 +156,7 @@ final class Shortcodes extends Component {
 	 * Anyone can write a shortcode in a post: fields of posts that are not public
 	 * are shown only to users who can read them.
 	 *
-	 * @param WP_Post $post
+	 * @param \WP_Post $post
 	 *
 	 * @return bool
 	 */

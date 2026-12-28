@@ -13,7 +13,7 @@ abstract class Field {
 	 * @return mixed
 	 */
 	public static function sanitize_value( $meta_value, $meta_key, $meta_type ) {
-		/** @var Field $field_class */
+		/** @var class-string<Field> $field_class */
 		$field_class = get_called_class();
 		if ( $field_class::get_type() === $meta_type ) {
 			return $field_class::sanitize( $meta_value );
@@ -29,7 +29,7 @@ abstract class Field {
 	 * @return mixed
 	 */
 	public static function get_value( $meta_value, $meta_key, $meta_type ) {
-		/** @var Field $field_class */
+		/** @var class-string<Field> $field_class */
 		$field_class = get_called_class();
 		if ( $field_class::get_type() === $meta_type ) {
 			return $field_class::get( $meta_value );
@@ -131,7 +131,7 @@ abstract class Field {
 	 * @return mixed
 	 */
 	protected static function extra( $field_config, $key, $default_value = '' ) {
-		return isset( $field_config['extra'][ $key ] ) && '' !== $field_config['extra'][ $key ] && null !== $field_config['extra'][ $key ] ? $field_config['extra'][ $key ] : $default_value;
+		return isset( $field_config['extra'][ $key ] ) && '' !== $field_config['extra'][ $key ] ? $field_config['extra'][ $key ] : $default_value;
 	}
 
 	/**

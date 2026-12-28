@@ -6,10 +6,38 @@ defined( 'ABSPATH' ) || exit;
 
 final class AdminPages extends Component {
 	/**
+	 * Option groups of the registered admin pages saved with a capability other than "manage_options".
+	 *
+	 * @var string[] Option group => capability.
+	 */
+	private $option_groups = array();
+
+	/**
 	 * @return void
 	 */
 	public function init_hooks() {
 		add_action( 'admin_menu', array( $this, 'init_admin_pages' ) );
+		add_filter( 'allowed_options', array( $this, 'restrict_allowed_options' ), PHP_INT_MAX );
+	}
+
+	/**
+	 * Users without "manage_options" can save only the plugin fields of the admin pages (options.php),
+	 * also when another plugin registers its settings in the same option group.
+	 *
+	 * @param array $allowed_options
+	 *
+	 * @return array
+	 */
+	public function restrict_allowed_options( $allowed_options ) {
+		if ( empty( $this->option_groups ) || ! is_array( $allowed_options ) || current_user_can( 'manage_options' ) ) {
+			return $allowed_options;
+		}
+		foreach ( array_keys( $this->option_groups ) as $group ) {
+			if ( isset( $allowed_options[ $group ] ) ) {
+				$allowed_options[ $group ] = in_array( 'meta-fields', (array) $allowed_options[ $group ], true ) ? array( 'meta-fields' ) : array();
+			}
+		}
+		return $allowed_options;
 	}
 
 	/**
@@ -83,7 +111,8 @@ final class AdminPages extends Component {
 	 * @return void
 	 */
 	public function init_admin_pages() {
-		$admin_pages = $this->get_registered_admin_pages();
+		$this->option_groups = array();
+		$admin_pages         = $this->get_registered_admin_pages();
 
 		$admin_pages = array_merge( cpt_utils()->get_args( 'core-admin-pages' ), $admin_pages );
 
@@ -151,12 +180,15 @@ final class AdminPages extends Component {
 			$registered_admin_page = $parent ? add_submenu_page( $parent, $title, $title, $capability, $id, $callback, $order ) : add_menu_page( $title, $title, $capability, $id, $callback, $icon, $order );
 
 			// The page fields are saved by options.php: allow the same users who can see the page.
-			add_filter(
-				'option_page_capability_' . $id,
-				function () use ( $capability ) {
-					return $capability;
-				}
-			);
+			if ( 'manage_options' !== $capability ) {
+				$this->option_groups[ $id ] = $capability;
+				add_filter(
+					'option_page_capability_' . $id,
+					function () use ( $capability ) {
+						return $capability;
+					}
+				);
+			}
 
 			if ( ! $registered_admin_page ) {
 				add_filter(

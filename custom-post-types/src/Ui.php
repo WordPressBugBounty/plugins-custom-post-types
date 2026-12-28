@@ -142,19 +142,18 @@ final class Ui extends Component {
 	/**
 	 * @param $post_id
 	 *
-	 * @return mixed
+	 * @return void
 	 */
 	public function generate_post_title( $post_id ) {
 		$post_type   = get_post( $post_id )->post_type;
 		$post_status = get_post( $post_id )->post_status;
 		if ( ! in_array( $post_type, $this->no_title_post_types, true ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || 'trash' === $post_status ) {
-			return $post_id;
+			return;
 		}
 		$new_title = ! empty( $_POST['meta-fields']['plural'] ) ? sanitize_text_field( wp_unslash( $_POST['meta-fields']['plural'] ) ) : 'CPT_' . $post_id; //phpcs:ignore WordPress.Security.NonceVerification
 		global $wpdb;
 		$wpdb->update( $wpdb->posts, array( 'post_title' => $new_title ), array( 'ID' => $post_id ) ); //phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		clean_post_cache( $post_id );
-		return $post_id;
 	}
 
 	/**
@@ -376,7 +375,7 @@ final class Ui extends Component {
 			! cpt_utils()->is_pro_version_active() &&
 			(
 				empty( $updated_time ) ||
-				( $updated_time && strtotime( '+2 day', $updated_time ) < time() )
+				strtotime( '+2 day', $updated_time ) < time()
 			) &&
 			time() < 1700866799 // 24-11-2023 23:59:59
 		) {

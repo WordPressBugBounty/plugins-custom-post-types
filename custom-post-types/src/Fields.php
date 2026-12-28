@@ -431,7 +431,7 @@ final class Fields {
 				add_settings_section(
 					$field_group['id'],
 					$field_group['label'],
-					function () use ( $options_page, $field_group ) {
+					function () use ( $field_group ) {
 						//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						echo $this->get_fields_section(
 							$field_group,
@@ -452,6 +452,10 @@ final class Fields {
 		add_filter(
 			'pre_update_option_meta-fields',
 			function ( $value, $old_value ) use ( $options_page, $field_group ) {
+				// Only the fields of the submitted page: the other pages may require a different capability.
+				if ( ! isset( $_POST['option_page'] ) || $options_page !== $_POST['option_page'] ) { //phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified by options.php and save_meta().
+					return $old_value;
+				}
 				$this->save_meta(
 					$field_group,
 					function ( $key, $value ) {

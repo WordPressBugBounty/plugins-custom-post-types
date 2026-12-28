@@ -16,10 +16,10 @@ final class Core extends Component {
 	 */
 	public function define_constants() {
 		if ( ! defined( 'CPT_VERSION' ) ) {
-			define( 'CPT_VERSION', get_file_data( CPT_PLUGIN_FILE, array( 'Version' => 'Version' ), false )['Version'] );
+			define( 'CPT_VERSION', get_file_data( CPT_PLUGIN_FILE, array( 'Version' => 'Version' ) )['Version'] );
 		}
 		if ( ! defined( 'CPT_NAME' ) ) {
-			define( 'CPT_NAME', get_file_data( CPT_PLUGIN_FILE, array( 'Plugin Name' => 'Plugin Name' ), false )['Plugin Name'] );
+			define( 'CPT_NAME', get_file_data( CPT_PLUGIN_FILE, array( 'Plugin Name' => 'Plugin Name' ) )['Plugin Name'] );
 		}
 		if ( ! defined( 'CPT_PRO_MIN_VERSION' ) ) {
 			define( 'CPT_PRO_MIN_VERSION', '4.0.0' );

@@ -7,7 +7,7 @@ Author: TotalPress.org
 Author URI: https://totalpress.org/?utm_source=wp-dashboard&utm_medium=installed-plugin&utm_campaign=custom-post-types
 Text Domain: custom-post-types
 Domain Path: /languages/
-Version: 6.0.1
+Version: 6.0.2
 Requires at least: 6.0
 Requires PHP: 7.4
 */
@@ -24,7 +24,7 @@ require_once dirname( CPT_PLUGIN_FILE ) . '/includes/functions.php';
 
 try {
 	cpt_core();
-} catch ( \Exception | \Throwable $e ) {
+} catch ( \Throwable $e ) {
 	$cpt_feedback      = array(
 		'message' => $e->getMessage(),
 		'trace'   => $e->getTrace(),

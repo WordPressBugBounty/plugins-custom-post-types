@@ -13,6 +13,13 @@ final class Utils {
 	 */
 	const CAPABILITY = 'manage_cpt';
 	/**
+	 * Option groups of WordPress core (wp-admin/options.php) that cannot be used as admin page ids:
+	 * their form would save core settings ("options" accepts any option).
+	 *
+	 * @var string[]
+	 */
+	const RESERVED_OPTION_GROUPS = array( 'general', 'writing', 'reading', 'discussion', 'media', 'options' );
+	/**
 	 * @var array
 	 */
 	private $fields_by_supports_cache = array();
@@ -140,7 +147,7 @@ final class Utils {
 			CPT_UI_PREFIX . '_admin_notices',
 		);
 		foreach ( $registered_pages as $page ) {
-			if ( in_array( $page['id'], $exclude, true ) ) {
+			if ( in_array( $page['id'], $exclude, true ) || in_array( $page['id'], self::RESERVED_OPTION_GROUPS, true ) ) {
 				continue;
 			}
 			$pages[ $page['id'] ] = array( 'title' => $page['title'] );
@@ -438,7 +445,7 @@ final class Utils {
 	}
 
 	/**
-	 * @return string|null
+	 * @return string
 	 */
 	public function get_notices_title() {
 		/* translators: %s: plugin name. */
@@ -514,7 +521,7 @@ final class Utils {
 	 */
 	public function get_admin_pages_blacklist() {
 		global $menu, $submenu;
-		$registered = array();
+		$registered = self::RESERVED_OPTION_GROUPS;
 		foreach ( $menu as $registered_menu ) {
 			if (
 				empty( $registered_menu[2] ) || // error

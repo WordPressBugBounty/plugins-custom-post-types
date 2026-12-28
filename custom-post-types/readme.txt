@@ -3,8 +3,8 @@ Contributors: totalpressorg, andreadegiovine
 Tags: cpt, custom post types, custom fields, custom templates, custom taxonomies
 Donate link: https://totalpress.org/donate?utm_source=wordpress_org&utm_medium=plugin_page&utm_campaign=custom_post_types
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 6.0.1
+Tested up to: 7.2
+Stable tag: 6.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -207,12 +207,31 @@ Now on the "Plugins" section of your WordPress dashboard you can see the "Custom
 
 == Upgrade Notice ==
 
-= 5.1.0 =
+= 6.0.2 =
+IMPORTANT security fix: an admin page with the id of a WordPress settings group ("general", "options", ...) let the users who could see it change the site settings. Update as soon as possible.
+
+= 6.0.1 =
+New "Migrate from" tool: migrate from ACF, CPT UI, Meta Box, Pods and WCK. IMPORTANT from 5.0.7 or older: required by PRO 4.1.0, password fields hidden in edit screens and REST API, contributors can no longer publish.
+
+= 6.0.0 =
 IMPORTANT: required by Custom post types PRO 4.1.0. Password fields are no longer shown in the edit screens and in the REST API. Contributors can no longer publish the custom post types contents.
 
 == Changelog ==
 
-= 5.1.0 - 2026-11-27 =
+= 6.0.2 - 2026-12-28 =
+* IMPORTANT: security fix: admin pages can no longer use the id of a WordPress settings group (general, writing, reading, discussion, media, options), these pages are not registered and an admin notice asks to change the id: the users who could see such a page (contributors and above) could change the site settings, for example the default role of the new users;
+* FIX: the users without the "manage_options" capability save only the plugin fields of an admin page, also when another plugin registers its settings in the same group;
+* FIX: an admin page saves only its own fields, not the fields of the other admin pages;
+* COMPATIBILITY: WordPress 7.2;
+
+= 6.0.1 - 2026-12-01 =
+* NEW: "Tools & Infos > Migrate from": migrate post types, taxonomies and field groups created with Advanced Custom Fields, Custom Post Type UI, Meta Box, Pods and WCK - Custom Fields and Custom Post Types Creator;
+* NEW: the data is read from the database also when the other plugin is not active, it is never changed or deleted, and the existing definitions are never overwritten;
+* NEW: the migrated fields use the same keys, the values already saved in the same format are read as they are;
+* NEW: for each plugin the migration page shows what cannot be migrated and, for each item, the differences;
+* DEV: the plugin version is taken from the release tag;
+
+= 6.0.0 - 2026-11-27 =
 * IMPORTANT: "Custom post types PRO" 4.1.0 requires this version, update this plugin first;
 * IMPORTANT: the plugin settings require the new "manage_cpt" capability, given automatically to the users with "manage_options" (administrators), it can be given also to other roles;
 * IMPORTANT: password fields are never printed in the edit screens and are not included in the REST API answers: leave the field empty to keep the saved password;
@@ -225,10 +244,7 @@ IMPORTANT: required by Custom post types PRO 4.1.0. Password fields are no longe
 * SECURITY: late escaping of all the fields output;
 * DEV: PSR-4 classes in the TotalPress\CustomPostTypes namespace (the CPT_* classes and cpt_*() functions keep working);
 * DEV: build with @wordpress/scripts, PHPStan, PHPCS and automated tests on GitHub Actions;
-
-= 5.0.8 - 2026-11-27 =
 * IMPORTANT: post types and taxonomies created with the plugin use the core roles capabilities: contributors can no longer publish or edit others content, only editors and administrators can manage terms;
-* IMPORTANT: the plugin UI requires the "manage_options" capability instead of "update_core" (it works with DISALLOW_FILE_MODS and on multisite);
 * IMPORTANT: shortcodes no longer show fields of private, draft or password protected posts to users who cannot read them, and never show password fields;
 * SECURITY: sanitize dropdown, checkbox and radio values and drop unknown repeater values;
 * SECURITY: escape array values printed by cpt_get_post_meta() and the options labels;

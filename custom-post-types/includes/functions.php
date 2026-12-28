@@ -187,7 +187,7 @@ function cpt_get_post_meta( $meta_key, $post_id = null, $output_filter = true ) 
 				case 'thumbnail':
 					return get_the_post_thumbnail( $post_id, 'full' );
 				case 'author':
-					$author_id = get_post_field( 'post_author', $post_id );
+					$author_id = (int) get_post_field( 'post_author', $post_id );
 					return sprintf(
 						'<a href="%1$s" title="%2$s" aria-title="%2$s">%2$s</a>',
 						esc_url( get_author_posts_url( $author_id ) ),
